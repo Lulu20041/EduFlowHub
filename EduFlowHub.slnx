@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EduFlowHub.Api/EduFlowHub.Api.csproj" />
+  <Project Path="EduFlowHub.Application/EduFlowHub.Application.csproj" />
+  <Project Path="EduFlowHub.Domain/EduFlowHub.Domain.csproj" />
+  <Project Path="EduFlowHub.Infrastracture/EduFlowHub.Infrastracture.csproj" />
+</Solution>
