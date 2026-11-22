@@ -10,5 +10,7 @@ namespace EduFlowHub.Domain.Repository
         Task<List<LessonMaterial>> GetMaterialsAsync();
 
         LessonMaterial GetMaterialAsync(int id);
+
+        Task AddAsync(LessonMaterial material);
     }
 }

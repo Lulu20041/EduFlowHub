@@ -53,7 +53,7 @@ namespace Domain.Model
 
         public void Rename(string newTitle)
         {
-            if (!string.IsNullOrWhiteSpace(newTitle))
+            if (string.IsNullOrWhiteSpace(newTitle))
                 throw new DomainException("Material title is required");
 
             Title = newTitle;

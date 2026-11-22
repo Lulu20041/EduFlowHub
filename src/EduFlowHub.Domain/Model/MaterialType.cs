@@ -12,6 +12,7 @@ namespace EduFlowHub.Domain.Model
         PPTX,
         PNG,
         JPG,
+        WEBP,
         ZIP
     }
 }
