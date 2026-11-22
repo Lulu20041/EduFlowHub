@@ -1,6 +1,9 @@
 <Solution>
-  <Project Path="EduFlowHub.Api/EduFlowHub.Api.csproj" />
-  <Project Path="EduFlowHub.Application/EduFlowHub.Application.csproj" />
-  <Project Path="EduFlowHub.Domain/EduFlowHub.Domain.csproj" />
-  <Project Path="EduFlowHub.Infrastracture/EduFlowHub.Infrastracture.csproj" />
+  <Folder Name="/Элементы решения/">
+    <File Path="Dockerfile" />
+  </Folder>
+  <Project Path="src/EduFlowHub.Api/EduFlowHub.Api.csproj" />
+  <Project Path="src/EduFlowHub.Application/EduFlowHub.Application.csproj" />
+  <Project Path="src/EduFlowHub.Domain/EduFlowHub.Domain.csproj" />
+  <Project Path="src/EduFlowHub.Infrastracture/EduFlowHub.Infrastracture.csproj" />
 </Solution>

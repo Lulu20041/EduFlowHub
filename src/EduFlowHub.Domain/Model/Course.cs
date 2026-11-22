@@ -23,6 +23,26 @@ namespace Domain.Model
 
         public List<User> Users { get; private set; } = new();
 
+        public List<LessonMaterial> Materials { get; private set; } = new();
+
+        private Course() { }
+
+        public void AddMaterial(LessonMaterial material)
+        {
+            if (Materials.Any(m => m.OrderNumber == material.OrderNumber))
+                throw new DomainException($"Material with {material.OrderNumber} already exists");
+
+            Materials.Add(material);
+        }
+
+        public void RemoveMaterial(int materialId)
+        {
+            var material = Materials.FirstOrDefault(m => m.Id == materialId)
+                ?? throw new DomainException("Material not found in this course");
+
+            Materials.Remove(material);
+        }
+
         public void ChangePrice(double newPrice)
         {
             if (newPrice < 0)
@@ -31,6 +51,6 @@ namespace Domain.Model
             Price = newPrice;
         }
 
-        public Course() { }
+        
     }
 }

@@ -7,8 +7,8 @@ namespace EduFlowHub.Domain.Repository
 {
     public interface ILessonMaterialRepository
     {
-        List<LessonMaterial> GetMaterials();
+        Task<List<LessonMaterial>> GetMaterialsAsync();
 
-        LessonMaterial GetMaterial(int id);
+        LessonMaterial GetMaterialAsync(int id);
     }
 }
