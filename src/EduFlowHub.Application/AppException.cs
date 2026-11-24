@@ -1,4 +1,4 @@
-﻿using FluentValidation.Results;
+using FluentValidation.Results;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -35,11 +35,26 @@ namespace EduFlowHub.Application
         public override int StatusCode => 404;
     }
 
+    public sealed class FileMissingException : AppException
+    {
+        public FileMissingException(string message = "File content is no longer available")
+            : base(message) { }
+
+        public override int StatusCode => 410;
+    }
+
     public sealed class UnsupportedFormatException : AppException
     {
         public UnsupportedFormatException(string message) : base(message) { }
 
         public override int StatusCode => 415;
+    }
+
+    public sealed class ConflictException : AppException
+    {
+        public ConflictException(string message) : base(message) { }
+
+        public override int StatusCode => 409;
     }
 
     public sealed class ValidationException : AppException

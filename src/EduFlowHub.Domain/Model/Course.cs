@@ -1,4 +1,4 @@
-﻿using EduFlowHub.Domain;
+using EduFlowHub.Domain;
 using EduFlowHub.Domain.Model;
 using EduFlowHub.Domain.Model.User;
 using System;
@@ -27,6 +27,49 @@ namespace Domain.Model
 
         private Course() { }
 
+        public Course(string title, int authorId, string description,
+            Category category, double price)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+                throw new DomainException("Course title is required");
+
+            if (title.Length > 250)
+                throw new DomainException("Course title is too long");
+
+            if (authorId <= 0)
+                throw new DomainException("Course author is required");
+
+            if (!Enum.IsDefined(category))
+                throw new DomainException("Unsupported category");
+
+            if (price < 0)
+                throw new DomainException("Price cannot be less than 0");
+
+            Title = title;
+            AuthorId = authorId;
+            Description = description ?? string.Empty;
+            Category = category;
+            Price = price;
+        }
+
+        public void Enroll(User user)
+        {
+            if (user is null)
+                throw new DomainException("User is required");
+
+            if (Users.Any(u => u.UserId == user.UserId))
+                return;
+
+            Users.Add(user);
+        }
+
+        public void Unenroll(int userId)
+        {
+            var user = Users.FirstOrDefault(u => u.UserId == userId);
+            if (user is not null)
+                Users.Remove(user);
+        }
+
         public void AddMaterial(LessonMaterial material)
         {
             if (Materials.Any(m => m.OrderNumber == material.OrderNumber))
@@ -51,6 +94,33 @@ namespace Domain.Model
             Price = newPrice;
         }
 
-        
+        public void Rename(string newTitle)
+        {
+            if (string.IsNullOrWhiteSpace(newTitle))
+                throw new DomainException("Course title is required");
+
+            if (newTitle.Length > 250)
+                throw new DomainException("Course title is too long");
+
+            Title = newTitle;
+        }
+
+        public void ChangeDescription(string newDescription)
+        {
+            if (newDescription is not null && newDescription.Length > 2000)
+                throw new DomainException("Course description is too long");
+
+            Description = newDescription ?? string.Empty;
+        }
+
+        public void ChangeCategory(Category newCategory)
+        {
+            if (!Enum.IsDefined(newCategory))
+                throw new DomainException("Unsupported category");
+
+            Category = newCategory;
+        }
+
+
     }
 }

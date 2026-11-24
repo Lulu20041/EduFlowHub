@@ -9,8 +9,13 @@ namespace EduFlowHub.Domain.Repository
     {
         Task<List<LessonMaterial>> GetMaterialsAsync();
 
-        LessonMaterial GetMaterialAsync(int id);
+        Task<LessonMaterial?> GetMaterialAsync(int id, CancellationToken ct = default);
 
-        Task AddAsync(LessonMaterial material);
+        Task<List<LessonMaterial>> GetByCourseAsync(int courseId, CancellationToken ct = default);
+
+        Task AddAsync(LessonMaterial material, CancellationToken ct = default);
+
+        Task DeleteAsync(LessonMaterial material, CancellationToken ct = default);
+
     }
 }

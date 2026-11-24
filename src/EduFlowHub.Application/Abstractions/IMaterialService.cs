@@ -8,9 +8,9 @@ namespace EduFlowHub.Application.Abstractions
 {
     public interface IMaterialService
     {
-        Task<MaterialDTO> UploadAsync(int courseId, string title, int orderNumber, IFormFile file, CancellationToken ct = default);
+        Task<MaterialDTO> UploadAsync(int courseId, string title, int orderNumber, IFileForm file, CancellationToken ct = default);
 
-        Task<(StreamContent content, string fileName, string contentType)> DownloadAsync(int materialId, CancellationToken ct = default);
+        Task<(Stream content, string fileName, string contentType)> DownloadAsync(int materialId, CancellationToken ct = default);
 
         Task<Stream> ExportCourseByZipAsync(int courseId, CancellationToken ct = default);
 

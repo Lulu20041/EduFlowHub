@@ -1,0 +1,59 @@
+services:
+  # --- База данных ---
+  db-service:
+    image: postgres:17-alpine
+    container_name: eduflowhub-db
+    environment:
+      POSTGRES_DB: EduFlowHub
+      POSTGRES_USER: EduFlowHub
+      POSTGRES_PASSWORD: learning981
+    ports:
+      # Внешний порт 5433, а не 5432: на хосте уже работает
+      # локальный PostgreSQL 18, который занимает 5432.
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # api-service стартует только после готовности БД.
+      # Без этого первый запуск падает с ошибкой подключения.
+      test: ["CMD-SHELL", "pg_isready -U EduFlowHub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # --- API ---
+  api-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eduflowhub-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      # Host=db-service — имя сервиса внутри сети Docker.
+      # Порт 5432 — внутренний, не 5433 (он только для хоста).
+      ConnectionStrings__DefaultConnection: >-
+        Host=db-service;Port=5432;Database=EduFlowHub;Username=EduFlowHub;Password=learning981;
+      # Точка монтирования тома. Тот же код, что и локально, —
+      # меняется только значение конфига.
+      Storage__RootPath: /app/storage
+      # Переопределяем ключ из appsettings.json.
+      Jwt__Key: EduFlowHub-Docker-Secret-Key-At-Least-32-Bytes-Long
+      Jwt__Issuer: EduFlowHub
+      Jwt__Audience: EduFlowHub
+      Jwt__ExpiresMinutes: "60"
+    volumes:
+      # Именованный том: переживает пересборку образа и docker compose down.
+      # Удаляется только командой down -v.
+      - assets-volume:/app/storage
+    depends_on:
+      db-service:
+        condition: service_healthy
+
+volumes:
+  # ТЗ п. 4.2: том для загружаемых файлов.
+  assets-volume:
+  # Данные PostgreSQL.
+  pgdata:

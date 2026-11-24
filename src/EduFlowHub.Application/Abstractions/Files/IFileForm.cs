@@ -4,7 +4,7 @@ using System.Text;
 
 namespace EduFlowHub.Application.Abstractions.Files
 {
-    public interface IFormFile
+    public interface IFileForm
     {
         string FileName { get; }
 
